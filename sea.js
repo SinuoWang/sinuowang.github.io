@@ -435,7 +435,8 @@
     if(paint&&playing&&visible&&!document.hidden&&!home.hidden)id=requestAnimationFrame(tick);
   }
   function init(){
-    if(paint||!image.naturalWidth)return;
+    // The image header can arrive before the sky is ready to draw.
+    if(paint||!image.complete||!image.naturalWidth)return;
     paint=createScene(image,(w,h)=>{
       const c=document.createElement('canvas');c.width=w;c.height=h;return c;
     });
