@@ -15,10 +15,14 @@
   <link rel="preload" href="assets/shore-mono.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
   <style>
+    .ocean-plate blockquote p { font-size: 96%; }
     .notes a {
-      padding-inline-start: 1.45rem;
-      background: url("assets/shell-emoji.png") no-repeat left 1.04rem / 1rem 1rem;
+      display: grid;
+      grid-template-columns: 1.1rem minmax(0, 1fr);
+      column-gap: .35rem;
     }
+    .note-shell { font: 1rem/1.46 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji; }
+    .notes a p { grid-column: 2; }
     .notes a h3 { text-wrap: balance; }
     .bio { position: relative; }
     .note-anchor { position: relative; white-space: nowrap; padding-right: .9rem; }
@@ -137,9 +141,9 @@
           <section class="notes" aria-labelledby="notes-title">
             <h2 id="notes-title">Research notes</h2>
             <ol>
-              <li><a href="#weights"><h3>What’s in a teacher’s weights?</h3><p>MOPD</p></a></li>
-              <li><a href="#search"><h3>When every search fails</h3><p style="text-wrap: balance">Long-horizon agentic reinforcement learning</p></a></li>
-              <li><a href="#diagnosis"><h3>One word can change a diagnosis</h3><p>Learning from medical reports</p></a></li>
+              <li><a href="#weights"><span class="note-shell" aria-hidden="true">🐚</span><h3>What’s in a teacher’s weights?</h3><p>MOPD</p></a></li>
+              <li><a href="#search"><span class="note-shell" aria-hidden="true">🐚</span><h3>When every search fails</h3><p style="text-wrap: balance">Long-horizon agentic reinforcement learning</p></a></li>
+              <li><a href="#diagnosis"><span class="note-shell" aria-hidden="true">🐚</span><h3>One word can change a diagnosis</h3><p>Learning from medical reports</p></a></li>
             </ol>
           </section>
         </div>
