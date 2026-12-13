@@ -14,6 +14,33 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/shell-emoji.svg">
   <link rel="preload" href="assets/shore-mono.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .bio { position: relative; }
+    .note-anchor { position: relative; white-space: nowrap; padding-right: .9rem; }
+    #note-toggle {
+      position: absolute; right: -.62rem; top: 50%; transform: translateY(-50%);
+      width: 1.95rem; height: 1.95rem; padding: 0; border: 0; background: none;
+      color: #956452; font: 1.06rem/1 var(--serif); cursor: pointer;
+    }
+    #note-toggle::before { content: "*"; position: relative; top: -.15rem; }
+    #note-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--rust); }
+    #shell-note {
+      position: relative; max-width: 54ch; margin: .85rem 0 .3rem 1.05rem;
+      color: var(--muted); font: .96rem/1.52 var(--serif); letter-spacing: -.008em;
+      scroll-margin-block: 1rem;
+    }
+    #shell-note::before { content: "*"; position: absolute; left: -1rem; color: #956452; }
+    #shell-note strong { color: #4c4842; }
+    #shell-note p + p { margin-top: .55em; }
+    #shell-note em { font: italic 1em/1.5 var(--serif); letter-spacing: inherit; }
+    @media (min-width: 90rem) {
+      #shell-note {
+        position: absolute; left: calc(100% + 2.1rem); top: calc(100% - 1.5rem);
+        width: min(17.5rem, 50vw - 29.65rem); margin: 0; font-size: .91rem;
+      }
+    }
+    @media print { #note-toggle, #shell-note { display: none; } }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +92,11 @@
           <div class="bio">
             <p>Hi, I’m Sinuo. I’m a PhD candidate at <a href="https://adelaide.edu.au/research/australian-institute-for-machine-learning/about-australian-institute-for-machine-learning/">AIML, Adelaide University</a>.<br>
               <span class="focus">I work on language model post-training.</span></p>
-            <p>I want to build scientific agents that <em>collect the pretty shells on their own.</em></p>
+            <p>I want to build scientific agents that <em>collect the pretty shells on their <span class="note-anchor">own.<button id="note-toggle" type="button" hidden aria-label="A side note on automation" aria-expanded="false" aria-controls="shell-note"></button></span></em></p>
+            <aside id="shell-note" hidden data-nosnippet aria-label="A side note on automation">
+              <p>AI-induced unemployment may look like a conflict between humans and AI. To me, the real fight is over <strong>the distribution of productivity gains.</strong></p>
+              <p><em>Who gets to send them to the shore?<br>And who gets to keep the shells?</em></p>
+            </aside>
           </div>
           <ul class="contacts" aria-label="Contact and profiles">
             <li><a href="mailto:sinuo.wang12345@gmail.com" aria-label="Email Sinuo Wang" title="Email">
@@ -145,6 +176,29 @@
     </footer>
   </div>
   <script src="navigation.js"></script>
+  <script>
+    (() => {
+      const marker = document.getElementById("note-toggle");
+      const note = document.getElementById("shell-note");
+      function showNote(open) {
+        note.hidden = !open;
+        marker.setAttribute("aria-expanded", String(open));
+        if (open) note.scrollIntoView({ block: "nearest" });
+      }
+      marker.hidden = false;
+      marker.addEventListener("click", () => showNote(note.hidden));
+      document.addEventListener("click", event => {
+        if (!note.hidden && !marker.contains(event.target) && !note.contains(event.target)) showNote(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !note.hidden) {
+          showNote(false);
+          marker.focus();
+        }
+      });
+      window.addEventListener("pagechange", () => showNote(false));
+    })();
+  </script>
   <script src="sea.js"></script>
 </body>
 </html>
